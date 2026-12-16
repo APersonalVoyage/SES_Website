@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /index-old.html
+Disallow: /company-profile.html
+
+Sitemap: https://shriengineeringandsteel.com/sitemap.xml

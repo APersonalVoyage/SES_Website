@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<title>Shri Engineering &amp; Steel — Company Profile 2026</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Source for the company profile PDF. Each .slide is one 1920x1080 page.
+   Export: print to PDF with page size 1920x1080 px, no margins, backgrounds on. */
+@page { size: 1920px 1080px; margin: 0; }
+:root {
+    --ink: #101214; --ink-2: #171A1E; --ink-3: #23282E;
+    --red: #D0100A; --red-bright: #FF5247; --red-soft: #FDECEA;
+    --text: #1A1D21; --muted: #5B636D; --line: #E2E5E9; --bg-alt: #F4F5F7;
+    --on-dark: #A7AEB7;
+    --display: "Barlow Condensed", "Barlow", sans-serif;
+    --body: "Barlow", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #888; }
+body { font-family: var(--body); color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ul { list-style: none; }
+img { display: block; }
+
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; margin: 0 auto 24px; page-break-after: always; break-after: page; padding: 96px 120px 120px; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+@media print { html, body { background: none; } .slide { margin: 0; } }
+
+.dark { background: var(--ink); color: var(--on-dark); }
+.dark h1, .dark h2, .dark h3 { color: #fff; }
+.grid-bg::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none; }
+
+/* chrome: logo chip + footer */
+.chip { position: absolute; top: 0; right: 120px; background: var(--ink); padding: 18px 22px; border-radius: 0 0 8px 8px; }
+.chip img { height: 64px; }
+.dark .chip { background: transparent; padding-top: 36px; }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 44px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+.dark .foot { border-color: rgba(255,255,255,.12); color: var(--on-dark); }
+.foot b { color: var(--red); font-weight: 500; }
+.dark .foot b { color: var(--red-bright); }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--ink); line-height: 1.04; }
+h2 { font-size: 84px; max-width: 1400px; }
+h3 { font-size: 40px; line-height: 1.1; }
+.eyebrow { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: 26px; }
+.eyebrow::before { content: ""; width: 40px; height: 3px; background: currentColor; }
+.dark .eyebrow { color: var(--red-bright); }
+.lead { font-size: 32px; line-height: 1.45; color: var(--muted); max-width: 1180px; margin-top: 28px; }
+.dark .lead { color: var(--on-dark); }
+p, li { font-size: 26px; line-height: 1.45; }
+.muted { color: var(--muted); }
+
+.ticks li { position: relative; padding-left: 40px; }
+.ticks li + li { margin-top: 14px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 13px; width: 16px; height: 16px; background: var(--red); transform: rotate(45deg) scale(.75); }
+.dark .ticks li::before { background: var(--red-bright); }
+.ticks strong { color: var(--ink); font-weight: 600; }
+.dark .ticks strong { color: #fff; }
+
+.card { border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.card-body { padding: 34px 36px 38px; }
+.num { font-family: var(--mono); font-size: 22px; color: var(--red); letter-spacing: .08em; margin-bottom: 10px; }
+.tag { display: inline-block; font-family: var(--mono); font-size: 18px; letter-spacing: .1em; text-transform: uppercase; background: var(--red-soft); color: var(--red); padding: 6px 14px; border-radius: 4px; }
+
+/* 1 cover */
+.cover { padding: 0; }
+.cover .img { position: absolute; top: 0; right: 0; height: 100%; width: 58%; object-fit: cover; }
+.cover::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 58%; background: linear-gradient(90deg, var(--ink) 0%, rgba(16,18,20,.55) 25%, rgba(16,18,20,0) 55%); }
+.cover .inner, .cover .place { z-index: 1; }
+.cover .inner { position: relative; padding: 110px 0 0 120px; width: 900px; }
+.cover .logo { height: 210px; margin-bottom: 96px; }
+.cover .kicker { font-family: var(--mono); font-size: 24px; letter-spacing: .16em; text-transform: uppercase; color: var(--red-bright); margin-bottom: 26px; }
+.cover h1 { font-size: 96px; color: #fff; }
+.cover h1 em { font-style: normal; color: var(--red); }
+.cover .sub { margin-top: 36px; font-size: 32px; color: #D5DAE0; }
+.cover .place { position: absolute; left: 120px; bottom: 70px; font-family: var(--mono); font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark); }
+
+/* 2 overview stats */
+.stats { position: absolute; left: 120px; right: 120px; bottom: 150px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.stat { border-top: 6px solid var(--red); background: var(--bg-alt); padding: 34px 32px 36px; border-radius: 0 0 10px 10px; }
+.stat b { display: block; font-family: var(--display); font-size: 88px; line-height: 1; color: var(--ink); }
+.stat span { display: block; margin-top: 14px; font-size: 24px; line-height: 1.4; color: var(--muted); }
+
+/* 3 divisions */
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 56px; }
+.div-card img { width: 100%; height: 250px; object-fit: contain; background: #F7F8F9; border-bottom: 1px solid var(--line); }
+.div-card h3 { margin-bottom: 8px; }
+.div-card .what { font-size: 24px; color: var(--muted); margin-bottom: 22px; }
+.div-card .ticks li { font-size: 24px; }
+
+/* 4 vision */
+.vmv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 64px; }
+.vmv > div { background: var(--ink-2); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 44px 42px; }
+.vmv h3 { font-size: 48px; margin-bottom: 22px; }
+.vmv h3::after { content: ""; display: block; width: 56px; height: 4px; background: var(--red); margin-top: 18px; }
+.vmv p { color: #DDE2E7; font-size: 27px; }
+.vmv .ticks li { color: #DDE2E7; font-size: 25px; }
+
+/* split layouts */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 52px; align-items: start; }
+.stock li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.stock li:first-child { padding-top: 0; }
+.stock b { display: block; font-family: var(--display); font-size: 34px; color: var(--ink); margin-bottom: 4px; }
+.stock span { font-size: 25px; color: var(--muted); }
+.panel { background: var(--ink); color: #DDE2E7; border-radius: 12px; padding: 34px 40px; }
+.panel h3 { color: #fff; font-size: 36px; margin-bottom: 22px; }
+.panel .ticks li { font-size: 25px; }
+.panel .ticks li::before { background: var(--red-bright); }
+.note { margin-top: 28px; font-size: 22px; color: var(--muted); font-style: italic; }
+
+/* 6 fabrication */
+.pano { position: absolute; left: 0; right: 0; top: 300px; height: 360px; width: 100%; object-fit: cover; object-position: center 100%; }
+.fab-cols { position: absolute; left: 120px; right: 120px; top: 690px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px; }
+.fab-cols h3 { font-size: 36px; margin-bottom: 10px; }
+.fab-cols p { font-size: 24px; color: var(--muted); }
+
+/* 7 export */
+.export-img { width: 100%; border-radius: 12px; }
+.points > div { padding: 26px 0 26px 30px; border-left: 5px solid var(--red); background: var(--bg-alt); border-radius: 0 10px 10px 0; padding-right: 30px; }
+.points > div + div { margin-top: 22px; }
+.points h3 { font-size: 36px; margin-bottom: 6px; }
+.points p { font-size: 24px; color: var(--muted); }
+.chips { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+.chips span { font-family: var(--mono); font-size: 20px; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 6px; }
+.chips span b { color: var(--red-bright); font-weight: 500; }
+
+/* 8 export range */
+.range { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 52px; }
+.range > div { border: 1px solid var(--line); border-top: 6px solid var(--ink); border-radius: 0 0 12px 12px; padding: 36px 38px; }
+.range h3 { font-size: 40px; margin-bottom: 6px; }
+.range .who { font-size: 22px; color: var(--muted); margin-bottom: 22px; }
+.range .ticks li { font-size: 25px; }
+.range .ticks li + li { margin-top: 10px; }
+
+/* 9 facility */
+.fac { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 28px; margin-top: 44px; }
+.fac .card img { width: 100%; height: 168px; object-fit: contain; background: #F7F8F9; border-bottom: 1px solid var(--line); }
+.fac .card-body { padding: 22px 28px 26px; }
+.fac h3 { font-size: 32px; margin-bottom: 6px; }
+.fac p { font-size: 22px; color: var(--muted); line-height: 1.4; }
+.fac .textcard { background: var(--bg-alt); border: 0; display: flex; flex-direction: column; justify-content: center; }
+
+/* 10 quality */
+.creds { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cred { background: var(--bg-alt); border-radius: 12px; padding: 34px 34px 36px; }
+.cred b { display: block; font-family: var(--display); font-size: 46px; color: var(--ink); line-height: 1.05; }
+.cred span { display: block; margin-top: 10px; font-size: 23px; color: var(--muted); }
+
+/* 11 logistics */
+.steps li { display: grid; grid-template-columns: 74px 1fr; gap: 20px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 0; }
+.steps .n { width: 58px; height: 58px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: 22px; }
+.steps b { display: block; font-size: 27px; color: var(--ink); }
+.steps span { font-size: 23px; color: var(--muted); }
+
+/* 12 roadmap */
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 80px; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 29px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 10px, transparent 10px 20px); }
+.milestone { position: relative; }
+.milestone .dot { width: 60px; height: 60px; border-radius: 50%; background: var(--ink); border: 3px solid var(--red-bright); margin-bottom: 30px; position: relative; }
+.milestone.now .dot { background: var(--red); border-color: var(--red); }
+.milestone .when { font-family: var(--mono); font-size: 24px; letter-spacing: .1em; color: var(--red-bright); margin-bottom: 10px; }
+.milestone h3 { font-size: 38px; margin-bottom: 10px; }
+.milestone p { font-size: 24px; color: var(--on-dark); }
+.advantage { position: absolute; left: 120px; right: 120px; bottom: 150px; background: var(--ink-2); border: 1px solid rgba(255,255,255,.1); border-left: 6px solid var(--red); border-radius: 0 12px 12px 0; padding: 34px 44px; display: flex; gap: 60px; align-items: center; }
+.advantage b { font-family: var(--display); font-size: 40px; color: #fff; white-space: nowrap; }
+.advantage ul { display: flex; gap: 48px; }
+.advantage li { font-size: 25px; color: #DDE2E7; }
+
+/* 13 founders */
+.founders { display: grid; grid-template-columns: 560px 1fr; gap: 90px; margin-top: 40px; align-items: start; }
+.family { background: var(--ink); color: #DDE2E7; border-radius: 12px; padding: 44px 44px; }
+.family h3 { color: #fff; font-size: 34px; margin-bottom: 4px; }
+.family p { font-size: 23px; color: var(--on-dark); }
+.family > div + div { margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.12); }
+.letter h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 66px; }
+.letter .rule { width: 90px; height: 4px; background: var(--red); margin: 30px 0 34px; }
+.letter p { font-family: Georgia, "Times New Roman", serif; font-size: 27px; line-height: 1.55; color: #2C3036; }
+.letter p + p { margin-top: 22px; }
+.letter .sign { margin-top: 34px; font-style: italic; }
+.letter .sign b { display: block; font-style: normal; font-size: 32px; color: var(--ink); margin-top: 6px; }
+.letter .sign b span { color: var(--red); }
+
+/* 14 contact */
+.contact { display: grid; grid-template-columns: 1.1fr .9fr; gap: 90px; margin-top: 60px; }
+.contact-list li { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.contact-list small { font-family: var(--mono); font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark); padding-top: 6px; }
+.contact-list span { font-size: 31px; color: #fff; font-weight: 500; line-height: 1.35; }
+.enquire { background: var(--ink-2); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 42px 44px; }
+.enquire h3 { font-size: 40px; margin-bottom: 26px; }
+.enquire li { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.enquire li:last-child { border: 0; }
+.enquire b { display: block; color: #fff; font-size: 27px; }
+.enquire span { font-size: 23px; color: var(--on-dark); }
+.fine { position: absolute; left: 120px; right: 120px; bottom: 112px; font-size: 18px; color: #7C848E; }
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide dark cover grid-bg">
+    <img class="img" src="Images/profile/cover-plant.jpg" alt="">
+    <div class="inner">
+        <img class="logo" src="Images/logo.png" alt="Shri Engineering and Steel">
+        <p class="kicker">Company Profile · 2026</p>
+        <h1>Structural steel, <em>supplied and fabricated</em> to order.</h1>
+        <p class="sub">Structural steel supply · Infrastructure fabrication · Export fabrication</p>
+    </div>
+    <p class="place">Kumhari · Bhilai–Raipur steel corridor · Chhattisgarh, India</p>
+</section>
+
+<!-- 2 · WHO WE ARE -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Who we are</p>
+    <h2>One partner from steel mill to site.</h2>
+    <p class="lead">Shri Engineering &amp; Steel combines mill-direct steel supply and precision infrastructure fabrication — with build-to-print work for export customers — under one roof — 10 minutes from SAIL's Bhilai Steel Plant on the Bhilai–Raipur steel corridor.</p>
+    <div class="stats">
+        <div class="stat"><b>10 min</b><span>from SAIL Bhilai Steel Plant and the Raipur steel corridor</span></div>
+        <div class="stat"><b>600 t</b><span>monthly fabrication capacity — CNC plasma, 150T stamping, 400A MIG</span></div>
+        <div class="stat"><b>100%</b><span>traceable steel with original mill test certificates on every dispatch</span></div>
+        <div class="stat"><b>16–21 t</b><span>multi-section truckloads consolidated for Pan-India delivery</span></div>
+    </div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>02</b> / 14</span></div>
+</section>
+
+<!-- 3 · THREE DIVISIONS -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">What we do</p>
+    <h2>Three divisions under one roof.</h2>
+    <div class="cols3">
+        <div class="card div-card">
+            <img src="Images/profile/div-steel.jpg" alt="">
+            <div class="card-body">
+                <p class="num">01 · Pan-India</p>
+                <h3>Bulk steel supply</h3>
+                <p class="what">Mill-direct sections and plates with original MTCs.</p>
+                <ul class="ticks"><li>ISMB 350–600 &amp; WPB / NPB beams</li><li>ISMC 300 / 400 &amp; heavy ISA angles</li><li>20–50 mm HR, boiler-quality &amp; chequered plates</li></ul>
+            </div>
+        </div>
+        <div class="card div-card">
+            <img src="Images/profile/div-fabrication.jpg" alt="">
+            <div class="card-body">
+                <p class="num">02 · 600 t / month</p>
+                <h3>Domestic fabrication</h3>
+                <p class="what">Utility, solar and railway structures built in-house.</p>
+                <ul class="ticks"><li>Swaged &amp; stepped poles to IS 2713</li><li>Solar module mounting structures</li><li>Railway yard poles &amp; trackside hardware</li></ul>
+            </div>
+        </div>
+        <div class="card div-card">
+            <img src="Images/profile/div-export.jpg" alt="">
+            <div class="card-body">
+                <p class="num">03 · Australia &amp; NZ</p>
+                <h3>Export fabrication</h3>
+                <p class="what">Assemblies to your drawings, galvanized to AS/NZS 4680.</p>
+                <ul class="ticks"><li>Livestock handling equipment</li><li>Forestry &amp; excavator attachments</li><li>Mining &amp; industrial hardware</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>03</b> / 14</span></div>
+</section>
+
+<!-- 4 · VISION, MISSION, VALUES -->
+<section class="slide dark grid-bg">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Our foundation</p>
+    <h2>What we stand for.</h2>
+    <div class="vmv">
+        <div><h3>Vision</h3><p>To be a globally trusted Indian partner for structural steel and precision fabrication — mill-direct reliability across India's infrastructure corridors, and build-to-print excellence for Australia and New Zealand.</p></div>
+        <div><h3>Mission</h3><p>To deliver precise, defect-free steel structures and OEM assemblies on schedule — combining mill-gate sourcing, modern CNC and MIG fabrication, and transparent third-party quality checks on every tonne.</p></div>
+        <div><h3>Values</h3><ul class="ticks"><li><strong>Integrity</strong> — 100% traceable steel with original mill certificates.</li><li><strong>Accountability</strong> — jig-checked work and founder oversight from quote to dispatch.</li><li><strong>Confidentiality</strong> — every client drawing protected under NDA.</li></ul></div>
+    </div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>04</b> / 14</span></div>
+</section>
+
+<!-- 5 · DIVISION 01 STEEL SUPPLY -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">01 · Structural steel supply</p>
+    <h2>Pan-India steel, mill-direct.</h2>
+    <div class="split">
+        <ul class="stock">
+            <li><b>Heavy beams</b><span>ISMB 350, 400, 450, 500, 600 and WPB / NPB wide-flange beams (UC / UB)</span></li>
+            <li><b>Channels &amp; angles</b><span>ISMC 75–400, ISA 50–130, heavy ISA 150×150 and 200×200</span></li>
+            <li><b>Plates</b><span>20–50 mm hot-rolled (E250 / E350 / E450), boiler-quality and chequered — full sheets or CNC cut-to-size</span></li>
+            <li><b>Standard structural &amp; tubular</b><span>Angles, channels, beams and MS / GP pipes</span></li>
+        </ul>
+        <div>
+            <img class="export-img" style="height:330px;object-fit:contain" src="Images/profile/steel-truck.jpg" alt="">
+            <div class="panel" style="margin-top:28px">
+                <h3>Why contractors source through Kumhari</h3>
+                <ul class="ticks"><li>Mill-gate pricing from Bhilai, Raipur and Raigarh</li><li>Several sections consolidated on a single truck</li><li>16 t and 21 t loads to Central, North, East &amp; Northeast India</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Section tables in our product catalogue</span><span><b>05</b> / 14</span></div>
+</section>
+
+<!-- 6 · DIVISION 02 FABRICATION -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">02 · Domestic fabrication · 600 t / month</p>
+    <h2>Built for grids, solar parks and railways.</h2>
+    <img class="pano" src="Images/profile/fab-panorama.jpg" alt="">
+    <div class="fab-cols">
+        <div><p class="num">01</p><h3>Swaged &amp; stepped poles</h3><p>7.5–12 m HT / LT distribution and street-light poles to IS 2713, formed on our in-house swaging line.</p></div>
+        <div><p class="num">02</p><h3>Solar mounting structures</h3><p>Rafters, purlins and stamped cleats for utility solar parks and PM-KUSUM projects — jig-checked for fast bolt-up.</p></div>
+        <div><p class="num">03</p><h3>Railway yard hardware</h3><p>Platform lighting poles, boundary fencing posts, shed trusses and base plates, ready for third-party inspection.</p></div>
+    </div>
+    <div class="foot"><span>Specifications in our product catalogue</span><span><b>06</b> / 14</span></div>
+</section>
+
+<!-- 7 · DIVISION 03 EXPORTS -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">03 · Australia &amp; New Zealand exports</p>
+    <h2>Your build-to-print steel partner in India.</h2>
+    <div class="split" style="grid-template-columns: 1.05fr .95fr; gap: 64px">
+        <div>
+            <img class="export-img" src="Images/profile/export-map.jpg" alt="">
+            <div class="chips"><span><b>0%</b> import duty</span><span>AS/NZS 4680 HDG</span><span><b>7–10 day</b> samples</span></div>
+        </div>
+        <div class="points">
+            <div><h3>Beat local workshop bottlenecks</h3><p>Send us the cutting, stamping, notching and welding — your team focuses on installation.</p></div>
+            <div><h3>Start small, fully protected</h3><p>Every drawing under NDA. Begin with a 2-skid trial order and mix products in one 20-ft container.</p></div>
+            <div><h3>Delivered to your door</h3><p>Coating-thickness logs and SGS verification before shipping, with customs clearance and delivery to your warehouse.</p></div>
+        </div>
+    </div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>07</b> / 14</span></div>
+</section>
+
+<!-- 8 · EXPORT RANGE -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Export product range</p>
+    <h2>Built to your drawings, for your industry.</h2>
+    <div class="range">
+        <div><h3>Livestock handling</h3><p class="who">For rural suppliers and cattle-yard builders</p><ul class="ticks"><li>Cattle crush frames &amp; head bails</li><li>Livestock panels &amp; yard gates</li></ul></div>
+        <div><h3>Forestry &amp; earthmoving</h3><p class="who">For attachment brands and equipment dealers</p><ul class="ticks"><li>Excavator root rakes</li><li>Tractor &amp; skid-steer stick rakes</li><li>Skeleton &amp; sieve buckets</li><li>Single-tyne rippers</li><li>Stump-grinder sub-frames</li><li>Log-splitter frames</li></ul></div>
+        <div><h3>Mining &amp; industrial</h3><p class="who">For mine services and industrial contractors</p><ul class="ticks"><li>Pipe-saddle stanchions</li><li>Monorail &amp; duct hangers</li><li>Conveyor guard &amp; idler frames</li><li>Pipe-spooling trestles</li><li>Stillage cages, bollards &amp; barriers</li><li>Trench shoring boxes</li></ul></div>
+    </div>
+    <div class="foot"><span>Dimensions &amp; finishes in our product catalogue</span><span><b>08</b> / 14</span></div>
+</section>
+
+<!-- 9 · FACILITY -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">In-house manufacturing</p>
+    <h2>Six work-centres, all new in 2026.</h2>
+    <div class="fac">
+        <div class="card"><img src="Images/profile/fac-plasma.jpg" alt=""><div class="card-body"><h3>CNC plasma cutting</h3><p>Rofinweld C130 gantry and manual plasma · 6–50 mm plate</p></div></div>
+        <div class="card"><img src="Images/profile/fac-press.jpg" alt=""><div class="card-body"><h3>Power presses</h3><p>150T, 100T and 3 × 75T · punching, slotting, blanking</p></div></div>
+        <div class="card"><img src="Images/profile/fac-swaging.jpg" alt=""><div class="card-body"><h3>Pole swaging line</h3><p>Hydraulic step-down swaging to IS 2713 · 7.5–12 m poles</p></div></div>
+        <div class="card"><img src="Images/profile/fac-welding.jpg" alt=""><div class="card-body"><h3>10 welding stations</h3><p>6 × 400A MIG, 2 × 400A arc, 2 × 250A · jig-checked</p></div></div>
+        <div class="card textcard"><div class="card-body"><h3>Pipe notching &amp; bending</h3><p>120T hydraulic notching line and heavy rod bender for gap-free tube joints</p></div></div>
+        <div class="card textcard"><div class="card-body"><h3>Drilling &amp; coating</h3><p>Radial and magnetic drills · 2-pack epoxy / PU spray booth</p></div></div>
+    </div>
+    <div class="foot"><span>Kumhari Works</span><span><b>09</b> / 14</span></div>
+</section>
+
+<!-- 10 · QUALITY -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Quality &amp; credentials</p>
+    <h2>Quality you can verify.</h2>
+    <div class="split">
+        <div class="creds">
+            <div class="cred"><b>100% NDA</b><span>Every client drawing protected from the first email</span></div>
+            <div class="cred"><b>MSME Udyam</b><span>Registered enterprise</span></div>
+            <div class="cred"><b>BIS steel</b><span>100% virgin steel, IS 2062 E250 / E350 and IS 2713</span></div>
+            <div class="cred"><b>Inspection-ready</b><span>For SGS, Bureau Veritas and RITES</span></div>
+        </div>
+        <div class="panel">
+            <h3>Every dispatch includes</h3>
+            <ul class="ticks"><li>Original heat-number mill test certificates</li><li>Coating-thickness (Elcometer DFT) logs</li><li>Third-party inspection notes, when required</li><li>E-way bill and GST invoice</li><li>Photo and video proof before containers are sealed</li></ul>
+        </div>
+    </div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>10</b> / 14</span></div>
+</section>
+
+<!-- 11 · LOGISTICS -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Packing &amp; logistics</p>
+    <h2>From Kumhari to your site — or your warehouse.</h2>
+    <div class="split">
+        <div>
+            <h3 style="margin-bottom:22px">Across India</h3>
+            <ul class="ticks">
+                <li><strong>Strapped and tagged</strong> — every bundle steel-banded with stamped heat / lot tags</li>
+                <li><strong>Safe to unload</strong> — dunnage between layers for crane or forklift handling</li>
+                <li><strong>Fast loading</strong> — sunken dock for 10-tyre, 12-tyre and 40-ft trailers</li>
+                <li><strong>On NH-53</strong> — direct highway access to CG, MP, Odisha, Maharashtra and beyond</li>
+            </ul>
+        </div>
+        <div>
+            <h3 style="margin-bottom:10px">To Australia &amp; New Zealand</h3>
+            <ul class="steps">
+                <li><span class="n">1</span><div><b>Packed at Kumhari Works</b><span>Steel skids and stillages — no timber quarantine delays</span></div></li>
+                <li><span class="n">2</span><div><b>Rail-out via CONCOR ICD Raipur</b><span>E-sealed, with certificate of origin</span></div></li>
+                <li><span class="n">3</span><div><b>0% duty entry</b><span>Brisbane, Sydney, Melbourne, Perth, Auckland, Christchurch</span></div></li>
+                <li><span class="n">4</span><div><b>Door delivery (DAP / DDU)</b><span>Customs support and drop-off at your warehouse</span></div></li>
+            </ul>
+        </div>
+    </div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>11</b> / 14</span></div>
+</section>
+
+<!-- 12 · ROADMAP -->
+<section class="slide dark grid-bg">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Our journey</p>
+    <h2>Founded in 2025. Scaling for 2027.</h2>
+    <div class="timeline">
+        <div class="milestone now"><div class="dot"></div><p class="when">2025</p><h3>Company founded</h3><p>Family-led steel business established at Kumhari</p></div>
+        <div class="milestone now"><div class="dot"></div><p class="when">Q2 2026</p><h3>Plant commissioned</h3><p>Greenfield works with a brand-new CNC and MIG fleet</p></div>
+        <div class="milestone now"><div class="dot"></div><p class="when">Q3 2026</p><h3>Trading &amp; fabrication live</h3><p>Steel supply and 600 t / month fabrication</p></div>
+        <div class="milestone now"><div class="dot"></div><p class="when">Q4 2026</p><h3>Export division launched</h3><p>Australia &amp; NZ orders, container dock ready</p></div>
+        <div class="milestone"><div class="dot"></div><p class="when">2027</p><h3>Multi-shift scale-up</h3><p>Dedicated export and OEM production capacity</p></div>
+    </div>
+    <div class="advantage"><b>Your advantage today</b><ul><li>Open 2026 production slots</li><li>Direct founder accountability</li><li>Launch-phase mill-gate pricing</li></ul></div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>12</b> / 14</span></div>
+</section>
+
+<!-- 13 · FOUNDERS -->
+<section class="slide">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Founders' note</p>
+    <div class="founders">
+        <div class="family">
+            <div><h3>Built by brothers</h3><p>Founded in 2025 on shared integrity, hands-on engineering and family reputation.</p></div>
+            <div><h3>Direct owner oversight</h3><p>Every quote, weld inspection and container seal personally supervised.</p></div>
+            <div><h3>Long-term partnerships</h3><p>Earning trust one tonne, and one on-time delivery, at a time.</p></div>
+        </div>
+        <div class="letter">
+            <h2>A note of gratitude to our partners</h2>
+            <div class="rule"></div>
+            <p>Shri Engineering &amp; Steel was founded in 2025 by two brothers with a simple conviction: great steel partnerships are built on honesty, precision and keeping every commitment we make.</p>
+            <p>We are a young company, but every beam we dispatch, every pole we form and every container we seal at Kumhari carries our family's guarantee — traceable steel, disciplined workmanship and respect for your timelines.</p>
+            <p>We are grateful to every engineer, contractor and buyer who places their confidence in us, and we look forward to proving our worth on every project ahead.</p>
+            <p class="sign">With gratitude,<b>The Founders — <span>Shri Engineering &amp; Steel</span></b></p>
+        </div>
+    </div>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>13</b> / 14</span></div>
+</section>
+
+<!-- 14 · CONTACT -->
+<section class="slide dark grid-bg">
+    <div class="chip"><img src="Images/logo.png" alt=""></div>
+    <p class="eyebrow">Contact</p>
+    <h2>Let's build together.</h2>
+    <div class="contact">
+        <ul class="contact-list">
+            <li><small>Phone</small><span>+91 96300 42829</span></li>
+            <li><small>Email</small><span>sales@shriengineeringandsteel.com</span></li>
+            <li><small>Website</small><span>shriengineeringandsteel.com</span></li>
+            <li><small>Works</small><span>Plot No. 625/2, Village Kandraka, Kumhari, District Durg, Chhattisgarh 490042, India</span></li>
+        </ul>
+        <div class="enquire">
+            <h3>To get a quote fast, send us</h3>
+            <ul>
+                <li><b>Steel supply</b><span>Sections, grades, quantities and delivery location</span></li>
+                <li><b>Fabrication</b><span>Drawings or specifications, quantities and timeline</span></li>
+                <li><b>Exports</b><span>Your .dxf drawings — covered by NDA from the first email</span></li>
+            </ul>
+        </div>
+    </div>
+    <p class="fine">Product, equipment and facility images are illustrative renderings.</p>
+    <div class="foot"><span>Shri Engineering &amp; Steel</span><span><b>14</b> / 14</span></div>
+</section>
+
+</body>
+</html>
